@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Beasiswa | Fadillah Mutmainah Musi</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #cae3f5;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,255,240,0.3) 2px, transparent 2px);
+            background-size: 35px 35px;
+        }
+
+        /* container utama dengan pendekatan neumorphism + baby blue */
+        .scholarship-container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        /* desain card dengan border radius asimetris dan efek glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 24px;
+            box-shadow: 0 30px 50px rgba(79, 125, 161, 0.2), inset 0 1px 0 rgba(255,255,255,0.6);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 60px rgba(59, 113, 158, 0.25);
+        }
+
+        /* header dengan gaya terminal / coding vibe */
+        .code-header {
+            background: linear-gradient(115deg, #629dc9, #4880ac);
+            padding: 2rem 2.5rem;
+            position: relative;
+            border-bottom: 3px solid rgba(255,246,205,0.5);
+        }
+
+        .terminal-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .terminal-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ff5f57;
+        }
+        .terminal-dot:nth-child(2) { background: #ffbd2e; }
+        .terminal-dot:nth-child(3) { background: #28c840; }
+
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .coding-badge {
+            background: rgba(10, 30, 50, 0.35);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #f0fcff;
+            font-family: monospace;
+        }
+
+        .name-terminal h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .name-terminal p {
+            color: #e2f0ff;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* layout dua kolom dengan perbandingan 1:1.2 */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 0;
+        }
+
+        /* left panel - dengan elemen stats */
+        .stats-panel {
+            background: #ffffffdd;
+            padding: 2rem 1.8rem;
+            border-right: 1px solid #cde2f0;
+        }
+
+        .stat-card {
+            background: #f5faff;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #cae0f0;
+            transition: all 0.2s;
+        }
+
+        .stat-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #548fc2;
+            margin-bottom: 1rem;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.85rem;
+        }
+
+        .contact-line i {
+            width: 28px;
+            color: #4682b4;
+            font-size: 1rem;
+        }
+
+        .skill-progress {
+            margin-bottom: 1rem;
+        }
+        .skill-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #dbeaf3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6ea5d4, #4880ac);
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .interest-tags span {
+            background: #e5f0fa;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2a5f83;
+        }
+
+        /* right panel - konten utama */
+        .content-panel {
+            background: white;
+            padding: 2rem 2rem 2rem 1.8rem;
+        }
+
+        .section-block {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e5478;
+            margin-bottom: 1.2rem;
+            border-left: 4px solid #7bb3e0;
+            padding-left: 1rem;
+        }
+
+        .edu-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #d4e6f5;
+        }
+        .edu-degree {
+            font-weight: 700;
+            color: #2c6285;
+        }
+        .edu-date {
+            font-size: 0.7rem;
+            background: #e9f2f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+        }
+
+        .project-card {
+            background: #f9fdfe;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddeeff;
+            transition: all 0.2s;
+        }
+        .project-card:hover {
+            border-color: #9ac2e6;
+            background: #ffffff;
+        }
+        .project-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+        .project-tech {
+            font-size: 0.7rem;
+            color: #568fc2;
+            margin: 0.3rem 0;
+        }
+
+        .achievement-list-custom {
+            list-style: none;
+        }
+        .achievement-list-custom li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: baseline;
+        }
+        .achievement-list-custom li i {
+            color: #6ea5d4;
+            width: 24px;
+            font-size: 0.85rem;
+        }
+
+        .motivation-bubble {
+            background: #eff7fe;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin-top: 0.5rem;
+            position: relative;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #6ea5d4, #518bbe);
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-print:hover {
+            transform: scale(0.97);
+            background: linear-gradient(135deg, #518bbe, #3a6f99);
+        }
+
+        .footer-code {
+            background: #e3eff9;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            font-family: monospace;
+            border-top: 1px solid #cbe0ef;
+            color: #376e93;
+        }
+
+        @media (max-width: 850px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+            .stats-panel {
+                border-right: none;
+                border-bottom: 1px solid #cde2f0;
+            }
+            body {
+                padding: 1rem;
+            }
+            .name-terminal h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* animasi */
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .glass-card, .stat-card, .project-card {
+            animation: floatIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+<div class="scholarship-container">
+    <div class="glass-card">
+        <!-- header dengan sentuhan terminal -->
+        <div class="code-header">
+            <div class="terminal-bar">
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+            </div>
+            <div class="header-content">
+                <div class="name-terminal">
+                    <h1>Fadillah Mutmainah Musi</h1>
+                    <p><i class="fas fa-code"></i> ilmu komputer - biodata beasiswa</p>
+                </div>
+                <div class="badge-container">
+                    <span class="coding-badge"><i class="fas fa-graduation-cap"></i> IPK 3.90/4.00</span>
+                    <span class="coding-badge"><i class="fas fa-laptop-code"></i> Software Developer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-layout">
+            <!-- left side: statistik, kontak, skill bars, minat -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-title"><i class="fas fa-address-book"></i> KONTAK & INFO</div>
+                    <div class="contact-line"><i class="fas fa-map-marker-alt"></i> Ambon, Indonesia</div>
+                    <div class="contact-line"><i class="fas fa-envelope"></i> fdlhmusi@gmail.com</div>
+                    <div class="contact-line"><i class="fas fa-phone"></i> +62 822 7116 3343</div>
+                    <div class="contact-line"><i class="fab fa-github"></i> github.com/fdlhmusi</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title"><i class="fas fa-chart-simple"></i> TECH STACK</div>
+                    <div class="skill-progress">
+                        <div class="skill-name">Python / TensorFlow <span>90%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">Java / OOP <span>75%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">React / Next.js <span>78%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">SQL / Database <span>83%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title"><i class="fas fa-heart"></i> MINAT RISET</div>
+                    <div class="interest-tags">
+                        <span>Computer Vision</span>
+                        <span>Cyber Security</span>
+                        <span>Ethical AI</span>
+                        <span>Open Source</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title"><i class="fas fa-language"></i> BAHASA</div>
+                    <div class="contact-line" style="justify-content: space-between;"><span>Indonesia</span><span>Native</span></div>
+                    <div class="contact-line" style="justify-content: space-between;"><span>English (IELTS 7.3)</span><span>Fluent</span></div>
+                </div>
+            </div>
+
+            <!-- right side: pendidikan, proyek, prestasi, motivasi -->
+            <div class="content-panel">
+                <!-- pendidikan -->
+                <div class="section-block">
+                    <div class="section-title"><i class="fas fa-university"></i> Pendidikan</div>
+                    <div class="edu-row">
+                        <span class="edu-degree">Universitas Pattimura - Unpatti </span>
+                        <span class="edu-date">2024 – Sekarang</span>
+                    </div>
+                    <div style="font-size:0.85rem; margin-bottom: 0.8rem;">S1 Ilmu Komputer | IPK 3.80/4.00 (Semester 4) | <strong>Beasiswa Djarum Plus</strong></div>
+                    <div class="edu-row">
+                        <span class="edu-degree">SMA N Siwalima Ambon</span>
+                        <span class="edu-date">2021 – 2024</span>
+                    </div>
+                    <div style="font-size:0.85rem;">Jurusan MIPA | Nilai UN 90</div>
+                </div>
+
+                <!-- proyek unggulan -->
+                <div class="section-block">
+                    <div class="section-title"><i class="fas fa-diagram-project"></i> Proyek Unggulan</div>
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-brain"></i> Project Machine Learning</div>
+                        <div class="project-tech">Python • Scikit-learn • Pandas </div>
+                        <div style="font-size:0.85rem;">Membangun model machine learning untuk memprediksi kelulusan mahasiswa berdasarkan data akademik.</div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-robot"></i> UI/UX Design Project</div>
+                        <div class="project-tech">Figma • Adobe XD</div>
+                        <div style="font-size:0.85rem;">Mendesain ulang tampilan aplikasi e-learning agar lebih mudah digunakan dan menarik.</div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-database"></i> Website Portofolio Pribadi</div>
+                        <div class="project-tech">HTML • CSS • Java Script</div>
+                        <div style="font-size:0.85rem;">Membuat website untuk menampilkan profil, skill, dan proyek yang pernah dikerjakan.</div>
+                    </div>
+                </div>
+
+                <!-- prestasi & penghargaan -->
+                <div class="section-block">
+                    <div class="section-title"><i class="fas fa-medal"></i> Prestasi & Penghargaan</div>
+                    <ul class="achievement-list-custom">
+                        <li><i class="fas fa-trophy"></i> <strong>Juara 2 Kompetisi Nasional Data Science 2024</strong> - diadakan oleh Universitas Gadjah Mada, mengalahkan 320 tim dari 45 universitas.</li>
+                        <li><i class="fas fa-award"></i> <strong>Juara Harapan 1</strong> - dalam National Essay Competition 2024 yang diselenggarakan oleh Institut Teknologi Bandung.</li>
+                        <li><i class="fas fa-medal"></i> <strong>Finalis ICPC Asia Jakarta 2023</strong> - Tim peringkat 13 se-Asia Tenggara</li>
+                    </ul>
+                </div>
+
+                <!-- organisasi & pengalaman -->
+                <div class="section-block">
+                    <div class="section-title"><i class="fas fa-users"></i> Pengalaman Organisasi</div>
+                    <div class="project-card" style="background:#fafeff;">
+                        <div><strong><i class="fas fa-chalkboard-user"></i> Ketua Himpunan Mahasiswa Program Studi Ilmu Komputer</strong> <span style="float:right; font-size:0.7rem;">2025-2026</span></div>
+                        <div style="font-size:0.8rem;">memimpin organisasi dengan 50 anggota aktif dan berhasil menginisiasi 12 program kerja unggulan</div>
+                    </div>
+                    <div class="project-card" style="background:#fafeff;">
+                        <div><strong><i class="fas fa-microphone-alt"></i> Lead Google Developer Student Clubs (GDSC)</strong> <span style="float:right; font-size:0.7rem;">2024-Sekarang</span></div>
+                        <div style="font-size:0.8rem;">memimpin komunitas dengan 500 anggota aktif dan menyelenggarakan 8 workshop teknologi skala besar.</div>
+                    </div>
+                </div>
+
+                <!-- motivasi beasiswa -->
+                <div class="section-block">
+                    <div class="section-title"><i class="fas fa-quote-left"></i> Motivasi & Rencana</div>
+                    <div class="motivation-bubble">
+                        <p style="font-weight:500; margin-bottom:8px;"><i class="fas fa-arrow-right" style="color:#4880ac;"></i> “Fokus pada Inovasi Teknologi untuk Masyarakat”</p>
+                        <p style="font-size:0.85rem;">Saya memiliki motivasi yang kuat untuk mengembangkan solusi teknologi yang dapat memberikan dampak nyata bagi masyarakat luas. Sejak semester awal, saya menyadari bahwa ilmu komputer bukan hanya tentang menulis kode, tetapi tentang menciptakan perubahan. Ketertarikan saya pada bidang kecerdasan buatan dan pengembangan perangkat lunak didorong oleh keinginan untuk menjembatani kesenjangan akses teknologi di Indonesia, terutama di daerah terpencil yang masih minim layanan digital.</p>
+                        <p style="margin-top: 10px; font-size:0.85rem;"><i class="fas fa-check-circle"></i> Komitmen: Saya berkomitmen untuk mengabdikan ilmu yang saya peroleh kepada masyarakat, minimal melalui satu program pengabdian atau kegiatan relawan di bidang literasi digital setiap tahunnya.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-top: 0.5rem;">
+                    <button class="btn-print" id="printNowBtn"><i class="fas fa-print"></i> Simpan / Cetak PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-code">
+            <i class="fas fa-terminal"></i> fdlhmusi@gmail.com "Siap berkontribusi untuk Indonesia melalui ilmu komputer" // Dokumen beasiswa dapat diverifikasi
+        </div>
+    </div>
+</div>
+
+<script>
+    const printButton = document.getElementById('printNowBtn');
+    if(printButton) {
+        printButton.addEventListener('click', () => {
+            window.print();
+        });
+    }
+
+    // style untuk print
+    const printStyles = document.createElement('style');
+    printStyles.textContent = `
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .glass-card {
+                box-shadow: none;
+                backdrop-filter: none;
+                background: white;
+                transform: none;
+            }
+            .code-header {
+                background: #7bb2dd !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .btn-print, .terminal-bar {
+                display: none;
+            }
+            .progress-fill {
+                background: #6ea5d4 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .stat-card, .project-card, .motivation-bubble {
+                break-inside: avoid;
+            }
+            .footer-code {
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+            }
+        }
+    `;
+    document.head.appendChild(printStyles);
+</script>
+</body>
+</html>
